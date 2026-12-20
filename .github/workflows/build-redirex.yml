@@ -1,0 +1,37 @@
+name: Build and validate Redirex
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck shc
+
+      - name: Validate shell script
+        run: shellcheck redirex.sh
+
+      - name: Compile executable
+        run: |
+          mkdir -p dist
+          shc -v -f redirex.sh -o dist/redirex
+
+      - name: Upload executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: redirex-linux-x64
+          path: dist/redirex
