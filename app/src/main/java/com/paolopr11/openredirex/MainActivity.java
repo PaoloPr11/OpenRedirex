@@ -28,7 +28,7 @@ import java.util.concurrent.Executors;
 
 public class MainActivity extends Activity {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private final JSONArray conversation = new JSONArray();
+    private JSONArray conversation = new JSONArray();
     private EditText endpointInput;
     private EditText modelInput;
     private EditText messageInput;
@@ -106,9 +106,7 @@ public class MainActivity extends Activity {
         });
         clearButton.setOnClickListener(view -> {
             synchronized (conversation) {
-                conversation.put(new JSONObject()
-                        .put("role", "system")
-                        .put("content", assistantInstructions()));
+                conversation = new JSONArray();
             }
             messagesLayout.removeAllViews();
             addMessage("Sistema", "Conversa limpa.");
